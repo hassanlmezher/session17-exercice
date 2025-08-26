@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="sidebar">
+      <h2 class="sidebar-title">My lists</h2>
+      <ul class="lists" id="lists-container"></ul>
+      <form class="new-list-form" id="new-list-form">
+        <input type="text" class="new-list-input" id="new-list-input" placeholder="new list name">
+        <button class="add-btn">+</button>
+      </form>
+    </div>
+
+    <div class="main-content" id="list-display-container">
+      <div class="todo-header">
+        <h2 class="list-title" id="list-title">Select a list</h2>
+        <p class="task-count" id="list-count">0 tasks</p>
+      </div>
+
+      <div class="controls">
+        <input type="text" class="filter-input" id="filter-text" placeholder="Filter by text">
+        <select class="filter-select" id="filter-status">
+          <option value="all">All Statuses</option>
+          <option value="complete">Complete</option>
+          <option value="incomplete">Incomplete</option>
+        </select>
+        <select class="filter-select" id="filter-category">
+          <option value="all">All Categories</option>
+        </select>
+        <select class="sort-select" id="sort-select">
+          <option value="dueDate">Sort by Due Date</option>
+          <option value="title">Sort by Title</option>
+        </select>
+      </div>
+
+      <div class="todos" id="tasks-container"></div>
+
+      <form class="new-todo-form" id="new-task-form">
+        <input type="text" class="todo-input" id="new-task-title" placeholder="Title">
+        <textarea class="todo-desc" id="new-task-description" placeholder="Description"></textarea>
+        <div class="todo-meta">
+          <input type="date" class="todo-date" id="new-task-due-date">
+          <input type="text" class="todo-category" id="new-task-category" placeholder="Category">
+          <button class="add-btn">Add Todo</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button class="action-btn clear-btn" id="clear-complete-tasks-button">Clear completed</button>
+        <button class="action-btn delete-btn" id="delete-list-button">Delete list</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <h2>Edit Todo</h2>
+      <input type="text" class="modal-input" id="edit-task-title">
+      <textarea class="modal-textarea" id="edit-task-description"></textarea>
+      <div class="modal-row">
+        <input type="date" class="modal-date" id="edit-task-due-date">
+        <input type="text" class="modal-category" id="edit-task-category" placeholder="Category">
+        <select class="modal-status" id="edit-task-status">
+          <option value="incomplete">Incomplete</option>
+          <option value="complete">Complete</option>
+        </select>
+      </div>
+      <button class="save-btn" id="save-edit">Save Changes</button>
+      
+      <div class="history-section" id="history-section">
+        <h3>Revision History</h3>
+        <div class="history-list" id="history-list"></div>
+        <div class="history-nav">
+          <button class="history-btn" id="prev-history">Previous</button>
+          <button class="history-btn" id="next-history">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="complete-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+  
+  <template id="task-template">
+    <div class="todo-item">
+      <label class="todo-checkbox">
+        <input type="checkbox">
+        <span class="checkmark"></span>
+      </label>
+      <div class="todo-content">
+        <h3 class="todo-title"></h3>
+        <p class="todo-description"></p>
+        <div class="todo-details">
+          <span class="todo-date"></span>
+          <span class="todo-category"></span>
+        </div>
+      </div>
+      <div class="todo-actions">
+        <button class="icon-btn edit-btn">✏️</button>
+        <button class="icon-btn history-btn">🕒</button>
+        <button class="icon-btn delete-btn">🗑️</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="index.js"></script>
+</body>
+</html>
